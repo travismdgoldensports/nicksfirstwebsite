@@ -32,6 +32,8 @@
   <h1>Games</h1>
   <button onclick="showPage('game1')">Guess a Number</button>
  <button onclick="showPage('game2')">Choose Your Path</button>
+  <button onclick="showPage('legoStory')">LEGO Build-a-Story</button>
+  <button onclick="showPage('basketball')">Basketball Free Throw</button>
 </section>
   
 <section id="game1" class="page">
@@ -72,6 +74,82 @@
 
     <button onclick="restartAdventure()">Restart Adventure</button>
   </div>
+</section>
+
+<section id="legoStory" class="page">
+  <h1>LEGO Build-a-Story</h1>
+  <div class="game-card lego-story-card">
+    <p>Pick your story pieces, then snap them together into an adventure!</p>
+    <div class="story-options">
+      <label for="storyCharacter">Character</label>
+      <select id="storyCharacter">
+        <option value="a brave astronaut">A brave astronaut</option>
+        <option value="a friendly dragon">A friendly dragon</option>
+        <option value="a silly robot">A silly robot</option>
+        <option value="a curious pirate">A curious pirate</option>
+      </select>
+      <label for="storySetting">Setting</label>
+      <select id="storySetting">
+        <option value="a rainbow castle">A rainbow castle</option>
+        <option value="a moon base">A moon base</option>
+        <option value="an underwater city">An underwater city</option>
+        <option value="a jungle treehouse">A jungle treehouse</option>
+      </select>
+      <label for="storyItem">Special item</label>
+      <select id="storyItem">
+        <option value="a glowing LEGO brick">A glowing LEGO brick</option>
+        <option value="a banana-powered rocket">A banana-powered rocket</option>
+        <option value="a magical builder's hat">A magical builder's hat</option>
+        <option value="a talking treasure map">A talking treasure map</option>
+      </select>
+    </div>
+    <button onclick="generateLegoStory()">Build My Story</button>
+    <button id="anotherStory" onclick="generateLegoStory()" hidden>Create Another Story</button>
+    <button onclick="resetLegoStory()">Reset Choices</button>
+    <p id="legoStoryText" aria-live="polite">Your adventure is waiting to be built!</p>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
+</section>
+
+<section id="basketball" class="page">
+  <h1>Basketball Free Throw</h1>
+  <div class="game-card basketball-card">
+    <label for="basketballLevel">Level</label>
+    <select id="basketballLevel" onchange="resetBasketball()">
+      <option value="easy">Easy — take your time</option>
+      <option value="hard">Hard — 2 seconds per shot</option>
+      <option value="pro">Pro — smaller basket, 2 seconds per shot</option>
+      <option value="master">Master — smaller basket, 1 second per shot</option>
+    </select>
+    <p id="basketballHighScores" aria-live="polite"></p>
+    <p id="basketballSaveNote">High scores save in this browser on this device.</p>
+    <p>Changing levels starts a fresh round. On Hard, Pro, or Master, press Start Round when ready.
+      Hard and Pro give you 2 seconds to aim each shot. Master gives you just 1 second
+      before it shoots automatically! Pro and Master have a smaller basket, so aim extra carefully.
+      Leaving this game pauses the countdown.</p>
+    <p id="aimInstructions">You get 10 shots! Tap the court or move the aim slider to line up
+      the blue target with the orange hoop, then press Shoot! Each basket earns 1 point.
+      The hoop moves after each shot. Use the arrow keys on the slider to aim with a keyboard.</p>
+    <div id="basketballCourt" aria-hidden="true" onclick="aimOnCourt(event)">
+      <div id="basketballHoop"><div class="backboard"></div><div class="basketball-net"></div><div class="rim"></div></div>
+      <div id="basketballTarget">+</div>
+      <div id="basketballBall"></div>
+    </div>
+    <label for="basketballAim">Aim left or right</label>
+    <input id="basketballAim" type="range" min="10" max="90" value="30"
+      aria-describedby="aimInstructions" oninput="updateBasketballAim()">
+    <p id="basketballCountdown" role="status">Easy: no time limit.</p>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <p id="basketballMessage">Line up your target with the hoop!</p>
+      <p id="basketballScore">Score: 0</p>
+      <p id="basketballShots">Shots remaining: 10</p>
+      <p id="basketballStreak">Consecutive baskets: 0</p>
+    </div>
+    <button id="basketballStart" onclick="startBasketballRound()" hidden>Start Round</button>
+    <button id="shootButton" onclick="shootBasketball()">Shoot!</button>
+    <button id="basketballAgain" onclick="resetBasketball()" hidden>Play Again</button>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
 </section>
 
   <script src="script.js"></script>

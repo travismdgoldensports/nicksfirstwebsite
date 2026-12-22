@@ -12,6 +12,7 @@
   <button onclick="showPage('home')">Home</button>
   <button onclick="showPage('jokes')">Jokes</button>
   <button onclick="showPage('games')">Games</button>
+  <button onclick="showPage('leaderboard')">Leaderboard</button>
   <button onclick="showPage('about')">About Me</button>
 </nav>
 
@@ -29,18 +30,26 @@
 </section>
 
 <section id="games" class="page">
-  <h1>Games</h1>
-  <button onclick="showPage('game1')">Guess a Number</button>
- <button onclick="showPage('game2')">Choose Your Path</button>
-  <button onclick="showPage('legoStory')">LEGO Build-a-Story</button>
-  <button onclick="showPage('basketball')">Basketball Free Throw</button>
+  <p class="eyebrow">PICK YOUR NEXT ADVENTURE</p><h1>The Arcade</h1><div class="game-menu">
+  <button class="game-tile tile-game1" onclick="showPage('game1')"><canvas id="poster-game1" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">⌘</span><strong>Guess a Number</strong><small>CRACK THE NUMBER VAULT</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+ <button class="game-tile tile-game2" onclick="showPage('game2')"><canvas id="poster-game2" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">◆</span><strong>Choose Your Path</strong><small>EXPLORE THE CRYSTAL CAVE</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+  <button class="game-tile tile-basketball" onclick="showPage('basketball')"><canvas id="poster-basketball" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">◉</span><strong>Basketball Free Throw</strong><small>STEP INTO THE SPOTLIGHT</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+  <button class="game-tile tile-runner" onclick="showPage('runner')"><canvas id="poster-runner" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">↗</span><strong>Parkour Race</strong><small>RACE ACROSS THE SKYLINE</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+  <button class="game-tile tile-hunting" onclick="showPage('hunting')"><canvas id="poster-hunting" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">◎</span><strong>Woodland Hunt</strong><small>MASTER THE FOREST RANGE</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+  <button class="game-tile tile-boss" onclick="showPage('boss')"><canvas id="poster-boss" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">▣</span><strong>Boss Battle Arena</strong><small>TAKE DOWN THE MECHS</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+  <button class="game-tile tile-storm" onclick="showPage('storm')"><canvas id="poster-storm" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">ϟ</span><strong>Storm Survival</strong><small>OUTRUN THE ELEMENTS</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+  <button class="game-tile tile-castle" onclick="showPage('castle')"><canvas id="poster-castle" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">♜</span><strong>Castle Defender TD</strong><small>BUILD YOUR ULTIMATE DEFENSE</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+  <button class="game-tile tile-portal" onclick="showPage('portal')"><canvas id="poster-portal" class="game-poster" width="480" height="240" aria-hidden="true"></canvas><span class="game-tile-icon" aria-hidden="true">◌</span><strong>Portal Puzzle Escape</strong><small>FIND A WAY THROUGH</small><span class="tile-play" aria-hidden="true">PLAY ↗</span></button>
+</div>
 </section>
   
 <section id="game1" class="page">
-  <h1>Games</h1>
-  <h1>Number Guessing Game</h1>
+  <h1>Number Vault</h1>
+  <div class="game-card guess-card">
 
+<div id="guessVault" class="vault-stage" data-result="ready" aria-hidden="true"><div class="vault-orbit"></div><div class="vault-door"><span id="guessVisual">?</span></div><span class="vault-light light-one"></span><span class="vault-light light-two"></span><span class="vault-light light-three"></span><span class="vault-caption">SECRET NUMBER · 01—100</span></div>
 <p>I picked a number between 1 and 100. Can you guess it?</p>
+<label class="input-label" for="guessInput">Enter your guess</label>
 
 <input id="guessInput" type="number" placeholder="Enter your guess" />
 
@@ -49,6 +58,8 @@
 
 <p id="message">Make your first guess!</p>
 <p id="guessCount">Guesses: 0</p>
+</div>
+<button onclick="showPage('games')">Back to Games</button>
 </section>
 
 <section id="about" class="page">
@@ -59,7 +70,7 @@
   <h1>Choose Your Path</h1>
 
   <div class="game-card">
-    <h2>Simple Adventure Game</h2>
+    <div class="cinema-frame adventure-frame"><canvas id="adventureScene" width="720" height="300" role="img" aria-label="An illustrated entrance to the crystal cave"></canvas><div class="scene-atmosphere" aria-hidden="true"></div><span class="scene-corner corner-tl" aria-hidden="true"></span><span class="scene-corner corner-br" aria-hidden="true"></span></div>
 
     <p id="story">
       You are standing at the entrance of a mysterious cave. Do you go inside or walk away?
@@ -76,41 +87,6 @@
   </div>
 </section>
 
-<section id="legoStory" class="page">
-  <h1>LEGO Build-a-Story</h1>
-  <div class="game-card lego-story-card">
-    <p>Pick your story pieces, then snap them together into an adventure!</p>
-    <div class="story-options">
-      <label for="storyCharacter">Character</label>
-      <select id="storyCharacter">
-        <option value="a brave astronaut">A brave astronaut</option>
-        <option value="a friendly dragon">A friendly dragon</option>
-        <option value="a silly robot">A silly robot</option>
-        <option value="a curious pirate">A curious pirate</option>
-      </select>
-      <label for="storySetting">Setting</label>
-      <select id="storySetting">
-        <option value="a rainbow castle">A rainbow castle</option>
-        <option value="a moon base">A moon base</option>
-        <option value="an underwater city">An underwater city</option>
-        <option value="a jungle treehouse">A jungle treehouse</option>
-      </select>
-      <label for="storyItem">Special item</label>
-      <select id="storyItem">
-        <option value="a glowing LEGO brick">A glowing LEGO brick</option>
-        <option value="a banana-powered rocket">A banana-powered rocket</option>
-        <option value="a magical builder's hat">A magical builder's hat</option>
-        <option value="a talking treasure map">A talking treasure map</option>
-      </select>
-    </div>
-    <button onclick="generateLegoStory()">Build My Story</button>
-    <button id="anotherStory" onclick="generateLegoStory()" hidden>Create Another Story</button>
-    <button onclick="resetLegoStory()">Reset Choices</button>
-    <p id="legoStoryText" aria-live="polite">Your adventure is waiting to be built!</p>
-  </div>
-  <button onclick="showPage('games')">Back to Games</button>
-</section>
-
 <section id="basketball" class="page">
   <h1>Basketball Free Throw</h1>
   <div class="game-card basketball-card">
@@ -121,8 +97,6 @@
       <option value="pro">Pro — smaller basket, 2 seconds per shot</option>
       <option value="master">Master — smaller basket, 1 second per shot</option>
     </select>
-    <p id="basketballHighScores" aria-live="polite"></p>
-    <p id="basketballSaveNote">High scores save in this browser on this device.</p>
     <p>Changing levels starts a fresh round. On Hard, Pro, or Master, press Start Round when ready.
       Hard and Pro give you 2 seconds to aim each shot. Master gives you just 1 second
       before it shoots automatically! Pro and Master have a smaller basket, so aim extra carefully.
@@ -130,7 +104,7 @@
     <p id="aimInstructions">You get 10 shots! Tap the court or move the aim slider to line up
       the blue target with the orange hoop, then press Shoot! Each basket earns 1 point.
       The hoop moves after each shot. Use the arrow keys on the slider to aim with a keyboard.</p>
-    <div id="basketballCourt" aria-hidden="true" onclick="aimOnCourt(event)">
+    <div id="basketballCourt" aria-hidden="true" onclick="aimOnCourt(event)"><div class="arena-light light-left"></div><div class="arena-light light-right"></div><div class="arena-display"><small>HOME COURT</small><strong id="basketballArenaScore">0 / 10</strong></div><div class="arena-crowd"></div>
       <div id="basketballHoop"><div class="backboard"></div><div class="basketball-net"></div><div class="rim"></div></div>
       <div id="basketballTarget">+</div>
       <div id="basketballBall"></div>
@@ -150,6 +124,229 @@
     <button id="basketballAgain" onclick="resetBasketball()" hidden>Play Again</button>
   </div>
   <button onclick="showPage('games')">Back to Games</button>
+</section>
+
+<section id="runner" class="page" onkeydown="runnerKey(event)">
+  <h1>Rooftop Parkour Race</h1>
+  <div class="game-card runner-card">
+    <p id="runnerInstructions">Race the green runner across the rooftops to the 720 m finish!
+      Tap the track, press Jump, or use Space or the Up arrow while the track is focused.
+      The gaps are wider, the climbs are steeper, and your rival is faster!
+      Jump right near each roof edge to clear the gaps and reach higher roofs.
+      Both racers can mistime jumps and fall! Falling returns you to your last rooftop
+      checkpoint while the other racer keeps running. Your rival sometimes jumps too early or too late.</p>
+    <div class="cinema-frame parkour-frame"><canvas id="runnerTrack" width="600" height="240" tabindex="0"
+      aria-label="Parkour race: you are blue, your rival is green" aria-describedby="runnerInstructions"
+      onpointerdown="jumpRunner()">Use the Jump button to cross rooftop gaps.</canvas><div class="scene-atmosphere" aria-hidden="true"></div><span class="scene-corner corner-tl" aria-hidden="true"></span><span class="scene-corner corner-br" aria-hidden="true"></span></div>
+    <div class="race-progress">
+      <label for="runnerProgress">You (blue)</label>
+      <progress id="runnerProgress" max="720" value="0"></progress>
+      <label for="rivalProgress">Rival (green)</label>
+      <progress id="rivalProgress" max="720" value="0"></progress>
+    </div>
+    <p id="runnerDistance">You: 0 / 720 m | Rival: 0 / 720 m</p>
+    <p id="rivalMessage" role="status">Rival falls: 0. Watch for a chance to overtake!</p>
+    <p id="runnerMessage" role="status">Ready to race? Press Start Race!</p>
+    <button id="runnerStart" onclick="startRunner()">Start Race</button>
+    <button id="runnerJump" onclick="jumpRunner()" disabled>Jump!</button>
+    <button id="runnerPause" onclick="toggleRunnerPause()" disabled>Pause</button>
+    <button onclick="restartRunner()">Restart Race</button>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
+</section>
+
+<section id="hunting" class="page">
+  <h1>Woodland Hunt: Forest Challenge</h1>
+  <div class="game-card hunt-card">
+    <p class="hunt-tagline">10 shots. Three forest zones. One legendary run.</p>
+    <p>Hit moving wooden targets to build a combo! Gold targets earn double points.
+      Targets get faster as you enter deeper forest zones. A miss or escaped target breaks your combo.</p>
+    <p>Tap a target to shoot. Keyboard: Tab to the target, then Enter or Space.</p>
+    <div class="hunt-hud">
+      <div><small>POINTS</small><strong id="huntPoints">0</strong></div>
+      <div><small>SHOTS</small><strong id="huntAmmo">10</strong></div>
+      <div><small>COMBO</small><strong id="huntCombo">x1</strong></div>
+    </div>
+    <div id="huntClearing" onclick="takeHuntShot(false)" onpointermove="moveHuntReticle(event)" onpointerleave="hideHuntReticle()"><div id="huntReticle" aria-hidden="true" hidden></div>
+      <div class="hunt-moon" aria-hidden="true"></div>
+      <div class="hunt-mountains" aria-hidden="true"></div>
+      <svg class="hunt-trees hunt-trees-back" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor"><path transform="translate(-20 0) scale(1.1)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(110 0) scale(0.8)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(250 0) scale(1)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(440 0) scale(0.75)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(610 0) scale(1.1)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(790 0) scale(0.9)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/></g></svg>
+      <svg class="hunt-trees" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor"><path transform="translate(-20 0) scale(1.1)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(110 0) scale(0.8)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(250 0) scale(1)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(440 0) scale(0.75)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(610 0) scale(1.1)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/><path transform="translate(790 0) scale(0.9)" d="M70 0 L20 75 H42 L0 135 H35 L-15 200 H60 V260 H80 V200 H155 L110 135 H140 L98 75 H120 Z"/></g></svg>
+      <div class="hunt-fog" aria-hidden="true"></div><div class="hunt-fireflies" aria-hidden="true"></div><div class="hunt-grass" aria-hidden="true"></div>
+      <span id="huntZone">ZONE 1 · SUNSET CLEARING</span>
+      <span class="hunt-scene-label" aria-hidden="true">WOODLAND TARGET RANGE</span>
+      <button id="huntTarget" onclick="event.stopPropagation(); takeHuntShot(true)"
+        aria-label="Shoot wooden deer target" hidden>
+        <svg viewBox="0 0 100 110" aria-hidden="true" focusable="false">
+          <path d="M48 40 L45 10 M45 24 L32 13 M45 18 L56 6 M66 37 L74 9 M71 22 L85 13" fill="none" stroke="#f5cb8b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M12 58 Q5 77 21 80 L22 102 L31 102 L33 81 L62 80 L67 102 L76 102 L72 73 L80 44 L66 32 L48 38 L46 58 Z" fill="currentColor" stroke="#402a23" stroke-width="3"/>
+          <path d="M15 64 Q30 58 44 63 M15 72 Q30 65 45 72 M54 46 L66 39" fill="none" stroke="#f5cb8b" stroke-width="1.5" opacity=".6"/><circle cx="68" cy="44" r="3" fill="#261c24"/>
+          <circle class="hunt-bullseye" cx="39" cy="68" r="15" fill="#fff0c2" stroke="#b94427" stroke-width="4"/>
+          <circle cx="39" cy="68" r="6" fill="#b94427"/>
+          <path d="M25 107 H82" stroke="#402a23" stroke-width="5"/>
+        </svg>
+        <span id="huntTargetValue">100</span>
+      </button>
+      <span id="huntEffect" aria-hidden="true"></span>
+    </div>
+    <p id="huntScore">Hits: 0 | Shots left: 10</p>
+    <p id="huntMessage" role="status">Ready? Start your woodland hunt!</p>
+    <p id="huntRank">Earn 1,500 points to become a Forest Legend!</p>
+    <button id="huntStart" onclick="startHunt()">Start Hunt</button>
+    <button id="huntSound" onclick="toggleHuntSound()" aria-pressed="false">Sound: Off</button>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
+</section>
+
+<section id="boss" class="page arcade-page">
+  <h1>Boss Battle Arena</h1>
+  <div class="game-card arcade-card boss-card">
+    <p>Defeat three robot bosses! Move with W A S D, then press F or Fire. Red boxes show the next attack.
+      Stand inside the gold aim box to deal 3 damage; other shots deal 1. Each shot advances one turn.
+      Dodge attacks to protect your 5 hearts!</p>
+    <div class="cinema-frame boss-frame"><canvas id="bossScene" class="arcade-scene" width="720" height="320"
+      tabindex="0" aria-label="Robot arena. Move with W A S D and press F to fire."></canvas><div class="scene-atmosphere" aria-hidden="true"></div><span class="scene-corner corner-tl" aria-hidden="true"></span><span class="scene-corner corner-br" aria-hidden="true"></span></div>
+    <p class="scene-help">W = up · A = left · S = down · D = right · F = fire. Hold keys to run freely.</p>
+    <p id="bossStats">Press Start Battle to meet your first boss.</p>
+    <div id="bossMove" class="movement-pad" aria-label="Movement controls"></div>
+    <p id="bossMessage" role="status">Choose your moves carefully, champion!</p>
+    <button onclick="startBoss()">Start / Restart Battle</button>
+    <button id="bossFire" onclick="fireBoss()" disabled>Fire!</button>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
+</section>
+
+<section id="storm" class="page arcade-page">
+  <h1>Storm Survival</h1>
+  <div class="game-card arcade-card storm-card">
+    <p>Dodge lightning, falling rocks, and tornadoes! Red boxes are about to be hit.
+      Use W A S D to move outside the red boxes before impact. You have 3 hearts.
+      Every fifth wave is a tornado that strikes TWO areas!</p>
+    <p id="stormStats">Waves survived: 0 | Hearts: 3</p>
+    <div class="cinema-frame storm-frame"><canvas id="stormScene" class="arcade-scene" width="720" height="320"
+      tabindex="0" aria-label="Storm field. Move freely with W A S D to avoid warning boxes."></canvas><div class="scene-atmosphere" aria-hidden="true"></div><span class="scene-corner corner-tl" aria-hidden="true"></span><span class="scene-corner corner-br" aria-hidden="true"></span></div>
+    <p class="scene-help">W = up · A = left · S = down · D = right. Move your blue explorer out of the red boxes.</p>
+    <div id="stormMove" class="movement-pad" aria-label="Movement controls"></div>
+    <p id="stormClock">Ready for the storm?</p>
+    <p id="stormMessage" role="status">Pick safe ground and keep moving!</p>
+    <button onclick="startStorm()">Start / Restart Storm</button>
+    <button id="stormPause" onclick="toggleStormPause()" disabled>Pause</button>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
+</section>
+
+<section id="castle" class="page arcade-page">
+  <h1>Castle Defender TD</h1>
+  <div class="game-card arcade-card castle-card">
+    <div class="cinema-frame castle-frame"><canvas id="castleScene" class="arcade-scene" width="720" height="420"
+      tabindex="0" aria-label="Castle battlefield. W A S D moves your builder. E builds near a tower. N sends a wave."></canvas><div class="scene-atmosphere" aria-hidden="true"></div><span class="scene-corner corner-tl" aria-hidden="true"></span><span class="scene-corner corner-br" aria-hidden="true"></span></div>
+    <p class="scene-help">Walk with W A S D. Stand near a tower pad and press E to build or upgrade. Press N to send a wave.</p>
+    <p id="castleStats">30 waves · 16 turret levels · Start with 100 coins</p>
+    <div id="castleMove" class="movement-pad" aria-label="Movement controls"></div>
+    <button id="castleBuild" onclick="buildNearbyCastleTower()" disabled>Walk near a tower to build</button>
+    <p id="castleForecast">Scout the approaching monsters before each wave.</p>
+    <p id="castleMessage" role="status">Your kingdom needs a clever builder!</p>
+    <button onclick="startCastle()">Start / Restart Defense</button>
+    <button id="castleWave" onclick="sendCastleWave()" disabled>Send Next Wave</button>
+    <button id="castlePause" onclick="toggleCastleWavePause()" disabled>Pause Attack</button>
+    <label for="castleSpeed">Game speed</label>
+    <select id="castleSpeed" onchange="setCastleSpeed()">
+      <option value="1">1× Normal</option>
+      <option value="2" selected>2× Fast</option>
+      <option value="3">3× Super Fast</option>
+    </select>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
+</section>
+
+<section id="portal" class="page arcade-page">
+  <h1>Portal Puzzle Escape</h1>
+  <div class="game-card arcade-card portal-card">
+    <p>Escape three puzzle rooms! Collect the key, step on the switch to open bridges,
+      and reach the green exit. Purple portals teleport you to their partner.
+      Arrow keys or the direction buttons move your blue explorer.</p>
+    <p>Legend: ⚿ key · ▥ door · ⏻ switch · ═ bridge · ◎ portal · ⇨ exit.
+      Your blue explorer moves one tile at a time.</p>
+    <p id="portalStats">Room 1 / 3 | Moves: 0</p>
+    <div id="portalBoard" tabindex="0" role="group" aria-label="Puzzle room"
+      onkeydown="portalKey(event)"></div>
+    <p id="portalMessage" role="status">Press Start Escape to begin!</p>
+    <div class="portal-controls">
+      <button onclick="movePortal(0,-1)" aria-label="Move up">↑</button>
+      <button onclick="movePortal(-1,0)" aria-label="Move left">←</button>
+      <button onclick="movePortal(0,1)" aria-label="Move down">↓</button>
+      <button onclick="movePortal(1,0)" aria-label="Move right">→</button>
+    </div>
+    <button onclick="startPortal()">Start / Restart Escape</button>
+    <button id="portalRetry" onclick="retryPortalRoom()" disabled>Retry Room</button>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
+</section>
+
+<section id="leaderboard" class="page">
+  <h1>Leaderboard</h1>
+  <p>Your personal records, all in one place! Scores save in this browser on this device.</p>
+  <div class="leaderboard-grid">
+    <div class="record-card">
+      <h2>Boss Battle Arena</h2><p id="bossRecord">Best score: 0</p>
+      <button onclick="showPage('boss')">Battle Robots</button>
+    </div>
+    <div class="record-card">
+      <h2>Storm Survival</h2><p id="stormRecord">Most waves survived: 0</p>
+      <button onclick="showPage('storm')">Face the Storm</button>
+    </div>
+    <div class="record-card">
+      <h2>Castle Defender</h2><p id="castleRecord">Best defense score: 0</p>
+      <button onclick="showPage('castle')">Defend the Castle</button>
+    </div>
+    <div class="record-card">
+      <h2>Portal Puzzle Escape</h2><p id="portalRecord">Fewest moves for all rooms: No escapes yet</p>
+      <button onclick="showPage('portal')">Solve the Rooms</button>
+    </div>
+    <div class="record-card">
+      <h2>Basketball Free Throw</h2>
+      <table>
+        <caption>Most baskets in a 10-shot round</caption>
+        <thead><tr><th scope="col">Level</th><th scope="col">Best</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Easy</th><td id="recordEasy">0 / 10</td></tr>
+          <tr><th scope="row">Hard</th><td id="recordHard">0 / 10</td></tr>
+          <tr><th scope="row">Pro</th><td id="recordPro">0 / 10</td></tr>
+          <tr><th scope="row">Master</th><td id="recordMaster">0 / 10</td></tr>
+        </tbody>
+      </table>
+      <p id="basketballSaveNote">Records save automatically.</p>
+      <button onclick="showPage('basketball')">Play Basketball</button>
+    </div>
+    <div class="record-card">
+      <h2>Parkour Race</h2>
+      <p id="runnerBest">Best distance: 0 m</p>
+      <p>Reach the 720 m finish to complete the course!</p>
+      <p id="runnerSaveNote">Records save automatically.</p>
+      <button onclick="showPage('runner')">Race Again</button>
+    </div>
+    <div class="record-card">
+      <h2>Woodland Hunt</h2>
+      <p>Best points: <strong id="huntRecord">0</strong></p>
+      <p id="huntBest">Best accuracy: 0 out of 10</p>
+      <p id="huntSaveNote">Records save automatically.</p>
+      <button onclick="showPage('hunting')">Go Hunting</button>
+    </div>
+    <div class="record-card">
+      <h2>Guess a Number</h2>
+      <p id="guessBest">Fewest guesses: No wins yet</p>
+      <p>Guess correctly in as few tries as you can!</p>
+      <p id="guessSaveNote">Records save automatically.</p>
+      <button onclick="showPage('game1')">Play Guess a Number</button>
+    </div>
+    <div class="record-card">
+      <h2>Choose Your Path</h2>
+      <p>This story adventure has different endings instead of a high score.</p>
+      <button onclick="showPage('game2')">Start an Adventure</button>
+    </div>
+  </div>
+  <button onclick="showPage('games')">Back to Games</button>
+  <p id="arcadeSaveNote">New game records save automatically in this browser.</p>
 </section>
 
   <script src="script.js"></script>
